@@ -1,0 +1,470 @@
+
+    /* =========================
+        GLOBAL STYLES
+    ========================= */
+
+    :root {
+        --background: #faf9f6;
+        --white: #ffffff;
+        --black: #171717;
+        --text: #444444;
+        --beige: #c5ad91;
+        --line: #ded8cf;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+    }
+
+    body {
+        background: var(--background);
+        color: var(--black);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.7;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1050px;
+        margin: auto;
+    }
+
+    /* =========================
+        HEADER
+    ========================= */
+
+    header {
+        text-align: center;
+        padding: 85px 20px 35px;
+    }
+
+    header h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(2rem, 6vw, 3.8rem);
+        font-weight: 400;
+        letter-spacing: 7px;
+        text-transform: uppercase;
+    }
+
+    .header-divider {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        max-width: 750px;
+        margin: 25px auto;
+    }
+
+    .header-divider::before,
+    .header-divider::after {
+        content: "";
+        height: 1px;
+        background: var(--beige);
+        flex: 1;
+    }
+
+    .diamond {
+        width: 13px;
+        height: 13px;
+        background: var(--beige);
+        transform: rotate(45deg);
+    }
+
+    .job-title {
+        font-size: 15px;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+    }
+
+    /* =========================
+        NAVIGATION
+    ========================= */
+
+    nav {
+        border-bottom: 1px solid var(--line);
+        margin-top: 45px;
+    }
+
+    nav ul {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        list-style: none;
+        gap: 0;
+    }
+
+    nav a {
+        display: block;
+        padding: 14px 30px;
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+        background: #e9ddce;
+    }
+
+    /* =========================
+        GENERAL SECTIONS
+    ========================= */
+
+    section {
+        padding: 55px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .section-heading::before {
+        content: "";
+        width: 6px;
+        height: 32px;
+        border-radius: 20%;
+        background: var(--beige);
+    }
+
+    .section-heading h2 {
+        font-family: Georgia, serif;
+        font-size: 27px;
+        font-weight: 400;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+    }
+
+    .section-content {
+        padding-left: 24px;
+        color: var(--text);
+        font-size: 16px;
+    }
+
+    /* =========================
+        SKILLS
+    ========================= */
+
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        padding-left: 24px;
+    }
+
+    .skill-item {
+        border-left: 1px solid var(--beige);
+        padding-left: 18px;
+    }
+
+    .skill-item h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: var(--black);
+    }
+
+    .skill-item p {
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    /* =========================
+        PROJECTS
+    ========================= */
+
+    .project {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .project:last-child {
+        border-bottom: none;
+    }
+
+    .project h3 {
+        font-size: 18px;
+        margin-bottom: 5px;
+    }
+
+    .project p {
+        color: var(--text);
+        font-size: 15px;
+    }
+
+    .project-link {
+        color: #92775b;
+        white-space: nowrap;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .project-link:hover {
+        color: var(--black);
+    }
+
+    /* =========================
+        CONTACT
+    ========================= */
+
+    .contact-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 35px;
+        padding-left: 24px;
+    }
+
+    .contact-list a {
+        color: var(--text);
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .contact-list a:hover {
+        color: #92775b;
+    }
+
+    /* =========================
+        FOOTER
+    ========================= */
+
+    footer {
+        text-align: center;
+        padding: 35px 15px;
+        color: #777;
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+
+/* PROJECT CARDS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding-left: 24px;
+}
+
+.project-card {
+    background: #ffffff;
+    border: 1px solid #ded8cf;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+}
+
+.project-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-info h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.project-video {
+    margin-bottom: 20px;
+}
+
+.project-video video {
+    width: 100%;
+    display: block;
+    background: #171717;
+}
+
+.github-button {
+    display: inline-block;
+    background: #ffff;
+    color: black;
+    padding: 10px 18px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: background 0.3s ease;
+
+    border: 1px lightgray solid;
+}
+
+.github-button:hover {
+    background: #92775b;
+    color:#ffff;
+    border: non;
+}
+
+
+/* PROJECT PREVIEW */
+
+.project-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #171717;
+}
+
+.project-thumbnail,
+.project-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.project-video {
+    display: none;
+}
+
+/* DEMO BUTTON */
+
+.demo-button {
+    background: #92775b;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: 0.3s ease;
+}
+
+.demo-button:hover {
+    background: #ffff;
+    color: #171717;
+    border: 1px lightgray solid;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+    /* =========================
+        RESPONSIVE DESIGN
+    ========================= */
+
+    @media (max-width: 700px) {
+
+        header {
+            padding-top: 55px;
+        }
+
+        header h1 {
+            letter-spacing: 3px;
+        }
+
+        .job-title {
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            padding: 13px 12px;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        section {
+            padding: 40px 0;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+            letter-spacing: 3px;
+        }
+
+        .skills-grid {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .project {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-list {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        
+    }
+
+
+    .resume-section {
+    padding: 60px 0;
+    border-bottom: 1px solid #d8d1c7;
+}
+
+.resume-section h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.resume-section p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.resume-button {
+    display: inline-block;
+    background: #92775b;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.resume-button:hover {
+    background: #ffff;
+    color: black;
+    border: 1px lightgray solid;
+}
