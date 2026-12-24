@@ -354,20 +354,21 @@
 /* DEMO BUTTON */
 
 .demo-button {
-    background: #92775b;
-    color: white;
+    background: #ffff;
+    color: black;
     border: none;
     padding: 11px 18px;
     font-size: 12px;
     cursor: pointer;
     margin-right: 8px;
     transition: 0.3s ease;
+    border: 1px lightgray solid;
 }
 
 .demo-button:hover {
-    background: #ffff;
-    color: #171717;
-    border: 1px lightgray solid;
+    background: #92775b;
+    color: white;
+    border: none;
 }
 
 /* MOBILE */
