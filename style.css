@@ -456,16 +456,17 @@
 
 .resume-button {
     display: inline-block;
-    background: #92775b;
-    color: white;
+    background: #ffff;
+    color: black;
     text-decoration: none;
     padding: 12px 22px;
     font-size: 12px;
     transition: 0.3s ease;
+    border: 1px lightgray solid;
 }
 
 .resume-button:hover {
-    background: #ffff;
-    color: black;
-    border: 1px lightgray solid;
+    background: #92775b;
+    color: #ffff;
+    border: none;
 }
